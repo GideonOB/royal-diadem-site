@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Skip only project notes and GitHub metadata. New pages, shared fragments and assets still deploy.
+# If Git cannot compare two distinct revisions, allow a full build.
+[context.production]
+  ignore = '''
+    test -n "$CACHED_COMMIT_REF" && test -n "$COMMIT_REF" || exit 1
+    test "$CACHED_COMMIT_REF" != "$COMMIT_REF" || exit 1
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- :/ \
+      ':(top,exclude).github/' ':(top,exclude)AGENTS.md' ':(top,exclude)README.md' || exit 1
+  '''
